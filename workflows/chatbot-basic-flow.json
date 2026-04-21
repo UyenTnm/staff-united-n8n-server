@@ -1,0 +1,182 @@
+{
+  "name": "Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -400,
+        -208
+      ],
+      "id": "944c25fa-5c13-4f80-96a7-809ed1665c02",
+      "name": "Webhook",
+      "webhookId": "d2dfb3b7-3a12-4e7e-80dc-ceed1a7fdd06"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        240,
+        -288
+      ],
+      "id": "89bb74ad-ec54-4dd0-98fa-5f944d389ee3",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a917acee-22f8-45b3-8330-4e5f4e906677",
+              "leftValue": "={{$json[\"body\"][\"message\"]?.trim() || \"\"}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -192,
+        -208
+      ],
+      "id": "1821bf6d-b861-4ce3-805c-bcdc987a1de9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dcbd5cbc-4b5a-438c-a94a-2b42fd75845c",
+              "name": "reply",
+              "value": "Hi 👋 Welcome to Staff United!  How can we help you today?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        -320
+      ],
+      "id": "620938df-3cb4-476e-81d4-96bdcead76de",
+      "name": "greeting"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "89573082-1f35-45df-a043-3d01d1110ec5",
+              "name": "reply",
+              "value": "Got it 👍 How can we support your team right now? (e.g. development, content, design...)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        -96
+      ],
+      "id": "d239fc10-308f-480f-90fd-6d4fbe66bd06",
+      "name": "chat"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "greeting",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "greeting": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "chat": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d81854fd-095f-43d4-bd86-60904330ea0f",
+  "meta": {
+    "instanceId": "887860a94a12d31de5b18e3ed239c8d0bda486fa9929fa6bca3ef558824348ac"
+  },
+  "id": "n3wW1ILPldbugcEK",
+  "tags": []
+}
